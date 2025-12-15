@@ -78,16 +78,25 @@ class Lecturer(Mentor):
         f"Средняя оценка за лекции: {self.mean_grade()}"
     ) 
 
+    def __eq__(self, other):
+        return self.mean_grade() == other.mean_grade()
+
+
 some_lecturer = Lecturer('Some', 'Buddy')
 some_reviewer = Reviewer('Some', 'Buddy')
 some_student = Student('Ruoy', 'Eman', 'Ж')
 
-print(some_lecturer)
-print(some_reviewer)
-print(some_student)
+# print(some_lecturer)
+# print(some_reviewer)
+# print(some_student)
 
 some_student.courses_in_progress += ['Python'] #Проверяю, что будет, если поставить оценку
+some_reviewer.courses_attached += ['Python']
 some_lecturer.courses_attached += ['Python']
 
 some_student.rate_lecture(some_lecturer, 'Python', 7)
+some_reviewer.rate_hw(some_student, 'Python', 7)
 print(some_lecturer) #работает, ср. оценка изменилась
+print(some_student)
+
+print(some_lecturer == some_student)
